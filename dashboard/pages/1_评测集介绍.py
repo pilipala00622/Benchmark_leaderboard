@@ -13,7 +13,9 @@ st.markdown("""
 html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7f2; }
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
-.stDeployButton { display: none; }
+[data-testid="stToolbar"] { visibility: hidden !important; }
+.stDeployButton { display: none !important; }
+[data-testid="stAppDeployButton"] { display: none !important; }
 
 [data-testid="stSidebar"] { background: #3d3530 !important; }
 [data-testid="stSidebar"] * { color: #e8dcc8 !important; }
