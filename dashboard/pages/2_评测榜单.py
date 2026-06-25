@@ -14,14 +14,8 @@ KHAKI = """
 html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7f2; }
 [data-testid="stSidebar"] { background: #3d3530 !important; }
 [data-testid="stSidebar"] * { color: #e8dcc8 !important; }
-#MainMenu {visibility: hidden;} footer {visibility: hidden;} header {visibility: hidden;}
-
-.page-hdr {
-    background: linear-gradient(135deg, #3d3530 0%, #6b5a4e 100%);
-    border-radius: 12px; padding: 30px 36px; margin-bottom: 24px;
-}
-.page-hdr h1 { font-size: 1.6rem; font-weight: 700; margin: 0 0 6px; color: #faf7f2 !important; }
-.page-hdr p  { opacity: 0.75; margin: 0; color: #e8dcc8 !important; }
+#MainMenu {visibility: hidden;} footer {visibility: hidden;}
+[data-testid="stToolbar"] {visibility: hidden;}
 
 .kcard {
     background: #fffdf8; border-radius: 10px; padding: 18px 20px;
@@ -48,12 +42,8 @@ models_map = {m["id"]: m for m in results_data["models"]}
 dim_meta = results_data["dimension_meta"]
 benchmarks_map = {b["id"]: b for b in bench_data["benchmarks"]}
 
-st.markdown("""
-<div class="page-hdr">
-    <h1>评测榜单</h1>
-    <p>综合模型排名 · 多模型维度雷达图对比</p>
-</div>
-""", unsafe_allow_html=True)
+st.markdown("## 评测榜单")
+st.caption("综合模型排名 · 多模型维度雷达图对比")
 
 # ---- Benchmark selector ----
 lb_map = {lb["benchmark_id"]: lb for lb in results_data["leaderboards"]}

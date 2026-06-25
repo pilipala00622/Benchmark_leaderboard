@@ -23,14 +23,8 @@ KHAKI = """
 html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7f2; }
 [data-testid="stSidebar"] { background: #3d3530 !important; }
 [data-testid="stSidebar"] * { color: #e8dcc8 !important; }
-#MainMenu {visibility: hidden;} footer {visibility: hidden;} header {visibility: hidden;}
-
-.page-hdr {
-    background: linear-gradient(135deg, #3d3530 0%, #6b5a4e 100%);
-    border-radius: 12px; padding: 30px 36px; margin-bottom: 24px;
-}
-.page-hdr h1 { font-size: 1.6rem; font-weight:700; margin:0 0 6px; color:#faf7f2 !important; }
-.page-hdr p  { opacity:.75; margin:0; color:#e8dcc8 !important; }
+#MainMenu {visibility: hidden;} footer {visibility: hidden;}
+[data-testid="stToolbar"] {visibility: hidden;}
 
 .info-box {
     background:#f5f0e8; border-left:3px solid #c8b89a;
@@ -55,12 +49,8 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7
 """
 st.markdown(KHAKI, unsafe_allow_html=True)
 
-st.markdown("""
-<div class="page-hdr">
-    <h1>数据管理</h1>
-    <p>新增 / 更新评测集定义或模型评测结果</p>
-</div>
-""", unsafe_allow_html=True)
+st.markdown("## 数据管理")
+st.caption("新增 / 更新评测集定义或模型评测结果")
 
 # ─────────────────────────────────────────────────────────────────────────────
 tab_bench, tab_result, tab_view = st.tabs(["上传评测集", "上传评测结果", "查看 / 删除现有数据"])

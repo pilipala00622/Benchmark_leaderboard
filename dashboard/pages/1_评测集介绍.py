@@ -13,14 +13,8 @@ KHAKI = """
 html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7f2; }
 [data-testid="stSidebar"] { background: #3d3530 !important; }
 [data-testid="stSidebar"] * { color: #e8dcc8 !important; }
-#MainMenu {visibility: hidden;} footer {visibility: hidden;} header {visibility: hidden;}
-
-.page-hdr {
-    background: linear-gradient(135deg, #3d3530 0%, #6b5a4e 100%);
-    border-radius: 12px; padding: 30px 36px; margin-bottom: 24px;
-}
-.page-hdr h1 { font-size: 1.6rem; font-weight: 700; margin: 0 0 6px; color: #faf7f2 !important; }
-.page-hdr p  { opacity: 0.75; margin: 0; color: #e8dcc8 !important; }
+#MainMenu {visibility: hidden;} footer {visibility: hidden;}
+[data-testid="stToolbar"] {visibility: hidden;}
 
 .cat-card {
     background: #fffdf8; border-radius: 10px; padding: 18px 20px;
@@ -49,12 +43,8 @@ data = load_data()
 categories = {c["id"]: c for c in data["categories"]}
 benchmarks = data["benchmarks"]
 
-st.markdown("""
-<div class="page-hdr">
-    <h1>评测集介绍</h1>
-    <p>浏览 6 大类目评测集，查看版本历史与维度设计</p>
-</div>
-""", unsafe_allow_html=True)
+st.markdown("## 评测集介绍")
+st.caption("浏览 6 大类目评测集，查看版本历史与维度设计")
 
 # ---- Category filter ----
 st.markdown("**评测类目**")
@@ -129,32 +119,3 @@ else:
     for b in filtered:
         render_bench(b)
 
-# ---- Version timeline (video only) ----
-video_benches = sorted([b for b in benchmarks if b["category"] == "video_artifact"], key=lambda x: x["version_date"])
-if video_benches:
-    st.markdown("<br>", unsafe_allow_html=True)
-    st.markdown("#### 视频产物评测集版本演进")
-    tl = '<div style="position:relative;padding-left:24px;border-left:2px solid #e8dcc8;">'
-    for b in video_benches:
-        dc = "#6b5a4e" if b["status"] == "active" else "#c8b89a"
-        sb = ('<span style="background:#d8eed8;color:#4a7c59;border-radius:100px;padding:2px 8px;font-size:0.72rem;font-weight:600;">当前版本</span>'
-              if b["status"] == "active" else
-              '<span style="background:#f0e8c8;color:#8a7040;border-radius:100px;padding:2px 8px;font-size:0.72rem;font-weight:600;">已废弃</span>')
-        tl += f"""
-        <div style="position:relative;margin-bottom:20px;">
-            <div style="position:absolute;left:-33px;top:4px;width:14px;height:14px;border-radius:50%;
-                        background:{dc};border:3px solid #faf7f2;box-shadow:0 0 0 2px {dc};"></div>
-            <div style="background:#fffdf8;border:1px solid #e8dcc8;border-radius:10px;padding:14px 18px;">
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-                    <span style="font-size:0.85rem;font-weight:700;color:{dc};">{b['version']}</span>
-                    <span style="font-size:0.78rem;color:#a89070;">{b['version_date']}</span>
-                    {sb}
-                </div>
-                <div style="font-size:0.82rem;color:#6b5a4e;">{b['description'][:110]}...</div>
-                <div style="margin-top:6px;font-size:0.78rem;color:#a89070;">
-                    维度: <b>{len(b['dimensions'])}</b> &nbsp;|&nbsp; 题目: <b>{b['task_count']}</b>
-                </div>
-            </div>
-        </div>"""
-    tl += "</div>"
-    st.markdown(tl, unsafe_allow_html=True)

@@ -19,14 +19,17 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7
 [data-testid="stSidebar"] * { color: #e8dcc8 !important; }
 [data-testid="stSidebar"] .stMarkdown p { color: #c8b89a !important; }
 
-#MainMenu {visibility: hidden;} footer {visibility: hidden;} header {visibility: hidden;}
+#MainMenu {visibility: hidden;} footer {visibility: hidden;}
+/* 只隐藏 header 里的 deploy 按钮，保留侧边栏开关 */
+[data-testid="stToolbar"] {visibility: hidden;}
 
 .hero {
-    background: linear-gradient(135deg, #3d3530 0%, #6b5a4e 60%, #8b7d6b 100%);
-    border-radius: 12px; padding: 40px 44px; margin-bottom: 28px;
+    background: #f5f0e8;
+    border: 1px solid #e8dcc8;
+    border-radius: 12px; padding: 32px 36px; margin-bottom: 28px;
 }
-.hero h1 { font-size: 2rem; font-weight: 700; margin: 0 0 10px; color: #faf7f2 !important; }
-.hero p  { font-size: 1rem; opacity: 0.8; margin: 0; color: #e8dcc8 !important; }
+.hero h1 { font-size: 1.8rem; font-weight: 700; margin: 0 0 8px; color: #3d3530 !important; }
+.hero p  { font-size: 0.95rem; color: #8b7d6b !important; margin: 0; }
 
 .kcard {
     background: #fffdf8; border-radius: 10px; padding: 20px 22px;
@@ -68,6 +71,7 @@ st.markdown("""
     <p>追踪多版本评测集 · 对比主流模型性能 · 精细化维度分析</p>
 </div>
 """, unsafe_allow_html=True)
+
 
 c1, c2, c3, c4 = st.columns(4)
 for col, num, label, sub in zip(
