@@ -1,0 +1,227 @@
+{
+  "models": [
+    {
+      "id": "doubao18_v3",
+      "name": "豆包 1.8 (V3)",
+      "short_name": "doubao18-v3",
+      "organization": "ByteDance",
+      "type": "video_generation",
+      "release_date": "2026-06-01",
+      "color": "#6366f1",
+      "tags": ["closed-source", "flagship"]
+    },
+    {
+      "id": "doubao18_v2",
+      "name": "豆包 1.8 (V2)",
+      "short_name": "doubao18-v2",
+      "organization": "ByteDance",
+      "type": "video_generation",
+      "release_date": "2026-04-01",
+      "color": "#818cf8",
+      "tags": ["closed-source"]
+    },
+    {
+      "id": "sora_v1",
+      "name": "Sora V1",
+      "short_name": "sora-v1",
+      "organization": "OpenAI",
+      "type": "video_generation",
+      "release_date": "2026-03-15",
+      "color": "#10b981",
+      "tags": ["closed-source", "flagship"]
+    },
+    {
+      "id": "kling_v2",
+      "name": "可灵 2.0",
+      "short_name": "kling-v2",
+      "organization": "Kuaishou",
+      "type": "video_generation",
+      "release_date": "2026-05-10",
+      "color": "#f59e0b",
+      "tags": ["closed-source"]
+    },
+    {
+      "id": "wan_v1",
+      "name": "万象 1.0",
+      "short_name": "wan-v1",
+      "organization": "Alibaba",
+      "type": "video_generation",
+      "release_date": "2026-04-20",
+      "color": "#ec4899",
+      "tags": ["open-source"]
+    },
+    {
+      "id": "hailuo_v2",
+      "name": "海螺 2.0",
+      "short_name": "hailuo-v2",
+      "organization": "MiniMax",
+      "type": "video_generation",
+      "release_date": "2026-05-25",
+      "color": "#14b8a6",
+      "tags": ["closed-source"]
+    }
+  ],
+  "leaderboards": [
+    {
+      "benchmark_id": "video40_v3",
+      "updated_at": "2026-06-20",
+      "entries": [
+        {
+          "model_id": "doubao18_v3",
+          "final_score": 4.42,
+          "dimension_scores": {
+            "character_consistency": 4.8,
+            "scene_consistency": 3.9,
+            "prop_consistency": 4.2,
+            "style_consistency": 4.7,
+            "storyboard_logic": 4.6,
+            "instruction_following": 3.8,
+            "shot_continuity": 4.9,
+            "motion_effect": 4.5,
+            "shot_scheduling": 4.6,
+            "structure_stability": 4.8,
+            "image_quality": 4.7,
+            "visual_aesthetics": 4.8,
+            "sound_effect": 4.5,
+            "character_timbre": 4.4,
+            "bgm_emotion": 4.3
+          },
+          "sample_count": 40,
+          "notes": "全面领先，在一致性和质量维度表现突出"
+        },
+        {
+          "model_id": "sora_v1",
+          "final_score": 4.31,
+          "dimension_scores": {
+            "character_consistency": 4.5,
+            "scene_consistency": 4.2,
+            "prop_consistency": 4.0,
+            "style_consistency": 4.6,
+            "storyboard_logic": 4.4,
+            "instruction_following": 4.1,
+            "shot_continuity": 4.3,
+            "motion_effect": 4.5,
+            "shot_scheduling": 4.2,
+            "structure_stability": 4.4,
+            "image_quality": 4.8,
+            "visual_aesthetics": 4.9,
+            "sound_effect": 3.8,
+            "character_timbre": 3.7,
+            "bgm_emotion": 3.6
+          },
+          "sample_count": 40,
+          "notes": "视觉质量和美学得分极高，音频维度略弱"
+        },
+        {
+          "model_id": "kling_v2",
+          "final_score": 4.18,
+          "dimension_scores": {
+            "character_consistency": 4.3,
+            "scene_consistency": 4.0,
+            "prop_consistency": 3.9,
+            "style_consistency": 4.4,
+            "storyboard_logic": 4.2,
+            "instruction_following": 4.0,
+            "shot_continuity": 4.1,
+            "motion_effect": 4.3,
+            "shot_scheduling": 4.0,
+            "structure_stability": 4.2,
+            "image_quality": 4.5,
+            "visual_aesthetics": 4.4,
+            "sound_effect": 3.9,
+            "character_timbre": 4.0,
+            "bgm_emotion": 3.8
+          },
+          "sample_count": 40,
+          "notes": ""
+        },
+        {
+          "model_id": "hailuo_v2",
+          "final_score": 4.05,
+          "dimension_scores": {
+            "character_consistency": 4.1,
+            "scene_consistency": 3.8,
+            "prop_consistency": 3.7,
+            "style_consistency": 4.2,
+            "storyboard_logic": 4.0,
+            "instruction_following": 3.9,
+            "shot_continuity": 4.0,
+            "motion_effect": 4.1,
+            "shot_scheduling": 3.9,
+            "structure_stability": 4.1,
+            "image_quality": 4.3,
+            "visual_aesthetics": 4.2,
+            "sound_effect": 4.0,
+            "character_timbre": 3.9,
+            "bgm_emotion": 4.0
+          },
+          "sample_count": 40,
+          "notes": ""
+        },
+        {
+          "model_id": "wan_v1",
+          "final_score": 3.82,
+          "dimension_scores": {
+            "character_consistency": 3.8,
+            "scene_consistency": 3.6,
+            "prop_consistency": 3.5,
+            "style_consistency": 3.9,
+            "storyboard_logic": 3.8,
+            "instruction_following": 3.7,
+            "shot_continuity": 3.8,
+            "motion_effect": 3.9,
+            "shot_scheduling": 3.7,
+            "structure_stability": 3.9,
+            "image_quality": 4.0,
+            "visual_aesthetics": 4.1,
+            "sound_effect": 3.5,
+            "character_timbre": 3.4,
+            "bgm_emotion": 3.5
+          },
+          "sample_count": 40,
+          "notes": "开源模型中表现最佳"
+        },
+        {
+          "model_id": "doubao18_v2",
+          "final_score": 4.10,
+          "dimension_scores": {
+            "character_consistency": 4.2,
+            "scene_consistency": 3.8,
+            "prop_consistency": 3.9,
+            "style_consistency": 4.3,
+            "storyboard_logic": 4.1,
+            "instruction_following": 3.6,
+            "shot_continuity": 4.4,
+            "motion_effect": 4.2,
+            "shot_scheduling": 4.1,
+            "structure_stability": 4.3,
+            "image_quality": 4.4,
+            "visual_aesthetics": 4.5,
+            "sound_effect": 3.9,
+            "character_timbre": 3.8,
+            "bgm_emotion": 3.7
+          },
+          "sample_count": 40,
+          "notes": "前版本，与 V3 相比 instruction_following 明显提升"
+        }
+      ]
+    }
+  ],
+  "dimension_meta": {
+    "character_consistency": {"name": "角色一致性", "group": "一致性", "weight": 1.0},
+    "scene_consistency": {"name": "场景一致性", "group": "一致性", "weight": 1.0},
+    "prop_consistency": {"name": "道具一致性", "group": "一致性", "weight": 1.0},
+    "style_consistency": {"name": "风格一致性", "group": "一致性", "weight": 1.0},
+    "storyboard_logic": {"name": "故事板逻辑", "group": "叙事", "weight": 1.0},
+    "instruction_following": {"name": "指令跟随", "group": "叙事", "weight": 1.0},
+    "shot_continuity": {"name": "镜头连贯性", "group": "镜头", "weight": 1.0},
+    "motion_effect": {"name": "运动效果", "group": "镜头", "weight": 1.0},
+    "shot_scheduling": {"name": "镜头调度", "group": "镜头", "weight": 1.0},
+    "structure_stability": {"name": "结构稳定性", "group": "质量", "weight": 1.0},
+    "image_quality": {"name": "画面质量", "group": "质量", "weight": 1.0},
+    "visual_aesthetics": {"name": "视觉美学", "group": "质量", "weight": 1.0},
+    "sound_effect": {"name": "音效", "group": "音频", "weight": 1.0},
+    "character_timbre": {"name": "人声音色", "group": "音频", "weight": 1.0},
+    "bgm_emotion": {"name": "BGM情感", "group": "音频", "weight": 1.0}
+  }
+}
