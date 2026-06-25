@@ -335,9 +335,10 @@ elif view == "细粒度对比":
         # add manual legend
         for i, mid in enumerate(sel_models):
             m = models_map[mid]
+            label = "<b>" + m["name"] + "</b>"
             fig.add_annotation(
                 x=i / max(len(sel_models)-1, 1), y=1.08, xref="paper", yref="paper",
-                text=f"<b style='color:{m[\"color\"]}'>{m['name']}</b>",
+                text=label,
                 showarrow=False, font=dict(size=11, color=m["color"]),
                 xanchor="center",
             )
