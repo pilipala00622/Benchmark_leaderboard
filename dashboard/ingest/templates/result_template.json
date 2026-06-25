@@ -1,0 +1,47 @@
+{
+  "_comment": "模型评测结果模板 — 填写后用 CLI 或 UI 上传",
+
+  "model_id": "my_model_v1",
+  "benchmark_id": "video40_v3",
+  "evaluated_at": "2026-07-01",
+
+  "final_score": 4.20,
+  "max_score": 5.0,
+  "median_score": 4.25,
+  "median_gap": 0.05,
+  "change": 0.10,
+  "avg_time_seconds": 20.5,
+  "avg_tokens": 2500,
+  "test_cost": 30.0,
+  "sample_count": 40,
+  "notes": "备注（可选）",
+
+  "dimension_scores": {
+    "character_consistency": 4.5,
+    "scene_consistency": 4.0,
+    "prop_consistency": 3.8,
+    "style_consistency": 4.3,
+    "storyboard_logic": 4.2,
+    "instruction_following": 4.0,
+    "shot_continuity": 4.4,
+    "motion_effect": 4.1,
+    "shot_scheduling": 4.0,
+    "structure_stability": 4.3,
+    "image_quality": 4.5,
+    "visual_aesthetics": 4.6,
+    "sound_effect": 3.9,
+    "character_timbre": 3.8,
+    "bgm_emotion": 3.7
+  },
+
+  "_comment_model": "如果是首次录入该模型，在此提供 model 字段；已存在则可省略",
+  "model": {
+    "id": "my_model_v1",
+    "name": "我的模型 V1",
+    "organization": "我的公司",
+    "release_date": "2026-06-15",
+    "color": "#8b7d6b",
+    "price_per_million": 20.0,
+    "tags": ["closed-source"]
+  }
+}

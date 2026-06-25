@@ -1,0 +1,29 @@
+{
+  "_comment": "评测集定义模板 — 填写后用 CLI 或 UI 上传",
+
+  "id": "my_bench_v1",
+  "category": "video_artifact",
+  "name": "我的评测集",
+  "version": "v1.0",
+  "version_date": "2026-07-01",
+  "status": "active",
+  "description": "评测集的详细描述，包括任务类型、覆盖场景等。",
+  "task_count": 40,
+  "dimensions": [
+    "character_consistency",
+    "scene_consistency",
+    "visual_aesthetics"
+  ],
+  "tags": ["视频生成", "多镜头"],
+  "notes": "备注信息（可选）",
+
+  "_category_options": [
+    "routing",
+    "creative",
+    "image_artifact",
+    "video_artifact",
+    "script",
+    "storyboard"
+  ],
+  "_status_options": ["active", "deprecated"]
+}
