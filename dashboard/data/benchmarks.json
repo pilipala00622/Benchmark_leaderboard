@@ -1,103 +1,159 @@
 {
   "categories": [
     {
-      "id": "video_generation",
-      "name": "视频生成",
-      "name_en": "Video Generation",
-      "icon": "🎬",
-      "description": "评测模型在视频生成任务上的综合能力，包括故事连贯性、视觉质量、音频同步等多个维度。",
-      "color": "#6366f1"
+      "id": "routing",
+      "name": "路由评测集",
+      "description": "评测模型在意图识别与任务路由分发上的准确性，包括多意图理解、边界场景判断等。",
+      "color": "#a89070"
     },
     {
-      "id": "image_generation",
-      "name": "图像生成",
-      "name_en": "Image Generation",
-      "icon": "🖼️",
-      "description": "评测模型在图像生成任务上的能力，涵盖文本对齐、美学质量、细节保真度等维度。",
-      "color": "#10b981"
+      "id": "creative",
+      "name": "创意发散评测集",
+      "description": "评测模型在创意写作、头脑风暴、发散性思维等开放式任务上的表现。",
+      "color": "#8fa08a"
     },
     {
-      "id": "text_understanding",
-      "name": "文本理解",
-      "name_en": "Text Understanding",
-      "icon": "📝",
-      "description": "评测模型在长文本理解、指令跟随、逻辑推理等方面的综合能力。",
-      "color": "#f59e0b"
+      "id": "image_artifact",
+      "name": "图产物评测集",
+      "description": "评测模型生成图像相关产物的质量，包括文本对齐、构图、色彩、细节保真度等维度。",
+      "color": "#7a8fa0"
     },
     {
-      "id": "multimodal",
-      "name": "多模态理解",
-      "name_en": "Multimodal Understanding",
-      "icon": "🔮",
-      "description": "评测模型在图文、视频理解等多模态任务上的能力。",
-      "color": "#ec4899"
+      "id": "video_artifact",
+      "name": "视频产物评测集",
+      "description": "评测模型在视频生成任务上的综合能力，涵盖故事连贯性、视觉质量、音频同步等多个维度。",
+      "color": "#9a7aaa"
+    },
+    {
+      "id": "script",
+      "name": "剧本评测集",
+      "description": "评测模型在剧本创作、对白生成、情节设计、人物弧线等叙事任务上的能力。",
+      "color": "#aa8a7a"
+    },
+    {
+      "id": "storyboard",
+      "name": "分镜评测集",
+      "description": "评测模型将剧本或文本转化为分镜脚本的能力，包括镜头调度、场景描述、视觉叙事逻辑等。",
+      "color": "#7a9a8a"
     }
   ],
   "benchmarks": [
     {
-      "id": "video40_v1",
-      "category": "video_generation",
-      "name": "Video-40 Benchmark",
+      "id": "routing_v1",
+      "category": "routing",
+      "name": "路由评测集",
       "version": "v1.0",
-      "version_date": "2026-04-01",
-      "status": "deprecated",
-      "description": "基于 40 条精选视频生成指令构建的评测集，覆盖故事板生成、镜头调度、角色一致性等核心维度。",
-      "task_count": 40,
-      "dimensions": ["character_consistency", "scene_consistency", "storyboard_logic", "shot_continuity", "motion_effect", "visual_aesthetics"],
-      "tags": ["视频生成", "多镜头", "故事板"],
-      "notes": "第一个正式发布版本，采用人工标注 + 模型打分混合方式"
-    },
-    {
-      "id": "video40_v2",
-      "category": "video_generation",
-      "name": "Video-40 Benchmark",
-      "version": "v2.0",
-      "version_date": "2026-05-15",
-      "status": "deprecated",
-      "description": "在 v1.0 基础上优化评测维度权重，新增音频同步、BGM 情感等音频相关维度评测。",
-      "task_count": 40,
-      "dimensions": ["character_consistency", "scene_consistency", "storyboard_logic", "shot_continuity", "motion_effect", "visual_aesthetics", "sound_effect", "character_timbre", "bgm_emotion"],
-      "tags": ["视频生成", "多镜头", "音视频同步"],
-      "notes": "引入音频维度，更全面反映视频生成质量"
-    },
-    {
-      "id": "video40_v3",
-      "category": "video_generation",
-      "name": "Video-40 Benchmark",
-      "version": "v3.0",
-      "version_date": "2026-06-17",
+      "version_date": "2026-03-01",
       "status": "active",
-      "description": "当前主要版本。新增 prop_consistency（道具一致性）、instruction_following（指令跟随）等维度，并将评测集拆分为 Phase1/Phase2 两个阶段，提升评测效率。",
-      "task_count": 40,
-      "dimensions": ["character_consistency", "scene_consistency", "prop_consistency", "style_consistency", "storyboard_logic", "instruction_following", "shot_continuity", "motion_effect", "shot_scheduling", "structure_stability", "image_quality", "visual_aesthetics", "sound_effect", "character_timbre", "bgm_emotion"],
-      "tags": ["视频生成", "分阶段评测", "完整维度"],
-      "notes": "Phase1 覆盖基础维度，Phase2 覆盖高级维度；是当前生产评测主力版本"
+      "description": "覆盖多意图分类、边界场景、拒识判断等路由核心能力，共 60 条指令。",
+      "task_count": 60,
+      "dimensions": ["intent_recognition", "boundary_handling", "refusal_accuracy", "multi_intent", "latency"],
+      "tags": ["路由", "意图识别"],
+      "notes": "当前主力版本，支持 Phase1/Phase2 分阶段评测"
     },
     {
-      "id": "img_gen_v1",
-      "category": "image_generation",
-      "name": "ImgGen-50 Benchmark",
+      "id": "creative_v1",
+      "category": "creative",
+      "name": "创意发散评测集",
+      "version": "v1.0",
+      "version_date": "2026-02-15",
+      "status": "deprecated",
+      "description": "30 条创意发散任务，评测模型头脑风暴与发散性思维能力。",
+      "task_count": 30,
+      "dimensions": ["originality", "diversity", "coherence", "instruction_following"],
+      "tags": ["创意", "发散思维"],
+      "notes": ""
+    },
+    {
+      "id": "creative_v2",
+      "category": "creative",
+      "name": "创意发散评测集",
+      "version": "v2.0",
+      "version_date": "2026-05-20",
+      "status": "active",
+      "description": "在 v1.0 基础上扩充至 50 条，新增创意质量、意外性等评测维度。",
+      "task_count": 50,
+      "dimensions": ["originality", "diversity", "coherence", "instruction_following", "creativity_quality", "surprise_factor"],
+      "tags": ["创意", "发散思维"],
+      "notes": "v2.0 引入 LLM-as-Judge 打分方式"
+    },
+    {
+      "id": "img_artifact_v1",
+      "category": "image_artifact",
+      "name": "图产物评测集",
       "version": "v1.0",
       "version_date": "2026-03-10",
       "status": "active",
-      "description": "涵盖 50 条图像生成指令，评测文本对齐、构图合理性、色彩一致性等维度。",
+      "description": "50 条图像生成指令，评测文本对齐、构图合理性、色彩一致性等维度。",
       "task_count": 50,
       "dimensions": ["text_alignment", "composition", "color_harmony", "detail_fidelity", "aesthetic_quality"],
       "tags": ["图像生成", "文生图"],
-      "notes": "主要面向 T2I 模型评测"
+      "notes": ""
     },
     {
-      "id": "story_writing_v1",
-      "category": "text_understanding",
-      "name": "StoryWrite-30 Benchmark",
+      "id": "video40_v1",
+      "category": "video_artifact",
+      "name": "视频产物评测集",
       "version": "v1.0",
-      "version_date": "2026-02-20",
+      "version_date": "2026-04-01",
+      "status": "deprecated",
+      "description": "40 条视频生成指令，覆盖角色一致性、镜头调度、视觉美学等核心维度。",
+      "task_count": 40,
+      "dimensions": ["character_consistency", "scene_consistency", "storyboard_logic", "shot_continuity", "motion_effect", "visual_aesthetics"],
+      "tags": ["视频生成", "多镜头"],
+      "notes": "首个正式版本"
+    },
+    {
+      "id": "video40_v2",
+      "category": "video_artifact",
+      "name": "视频产物评测集",
+      "version": "v2.0",
+      "version_date": "2026-05-15",
+      "status": "deprecated",
+      "description": "新增音频同步、BGM 情感等音频相关维度评测。",
+      "task_count": 40,
+      "dimensions": ["character_consistency", "scene_consistency", "storyboard_logic", "shot_continuity", "motion_effect", "visual_aesthetics", "sound_effect", "character_timbre", "bgm_emotion"],
+      "tags": ["视频生成", "音视频同步"],
+      "notes": "引入音频维度"
+    },
+    {
+      "id": "video40_v3",
+      "category": "video_artifact",
+      "name": "视频产物评测集",
+      "version": "v3.0",
+      "version_date": "2026-06-17",
       "status": "active",
-      "description": "30 条创意写作任务，评测模型在故事大纲生成、剧情连贯性、人物刻画等方面的能力。",
+      "description": "当前主要版本。新增道具一致性、指令跟随等维度，分 Phase1/Phase2 两阶段评测。",
+      "task_count": 40,
+      "dimensions": ["character_consistency", "scene_consistency", "prop_consistency", "style_consistency", "storyboard_logic", "instruction_following", "shot_continuity", "motion_effect", "shot_scheduling", "structure_stability", "image_quality", "visual_aesthetics", "sound_effect", "character_timbre", "bgm_emotion"],
+      "tags": ["视频生成", "分阶段评测"],
+      "notes": "生产主力版本，15 个评测维度"
+    },
+    {
+      "id": "script_v1",
+      "category": "script",
+      "name": "剧本评测集",
+      "version": "v1.0",
+      "version_date": "2026-04-10",
+      "status": "active",
+      "description": "35 条剧本创作任务，评测对白自然度、情节连贯性、人物刻画深度等。",
+      "task_count": 35,
+      "dimensions": ["dialogue_naturalness", "plot_coherence", "character_depth", "dramatic_tension", "instruction_following"],
+      "tags": ["剧本", "创意写作"],
+      "notes": ""
+    },
+    {
+      "id": "storyboard_v1",
+      "category": "storyboard",
+      "name": "分镜评测集",
+      "version": "v1.0",
+      "version_date": "2026-05-01",
+      "status": "active",
+      "description": "30 条分镜脚本生成任务，评测镜头调度合理性、场景描述准确性、视觉叙事逻辑等。",
       "task_count": 30,
-      "dimensions": ["plot_coherence", "character_depth", "instruction_following", "creativity", "language_quality"],
-      "tags": ["故事写作", "创意生成"],
-      "notes": "适用于对话式创作模型的综合评测"
+      "dimensions": ["shot_scheduling", "scene_description", "visual_narrative", "instruction_following", "format_compliance"],
+      "tags": ["分镜", "视觉叙事"],
+      "notes": ""
     }
   ]
 }
