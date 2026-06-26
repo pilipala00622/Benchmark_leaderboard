@@ -1,25 +1,20 @@
 import json
+import sys
 import streamlit as st
 from pathlib import Path
 from itertools import groupby
 
-st.set_page_config(page_title="评测集介绍", layout="wide")
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from nav import render_nav
+
+st.set_page_config(page_title="评测集介绍", layout="wide",
+                   initial_sidebar_state="collapsed")
 
 DATA_DIR = Path(__file__).parent.parent / "data"
+render_nav()
 
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7f2; }
-#MainMenu { visibility: hidden; }
-footer { visibility: hidden; }
-[data-testid="stToolbar"] { visibility: hidden !important; }
-.stDeployButton { display: none !important; }
-[data-testid="stAppDeployButton"] { display: none !important; }
-
-[data-testid="stSidebar"] { background: #3d3530 !important; }
-[data-testid="stSidebar"] * { color: #e8dcc8 !important; }
-
 .cat-card {
     background: #fffdf8; border-radius: 10px; padding: 18px 20px;
     border: 1px solid #e8dcc8; margin-bottom: 10px;
@@ -63,7 +58,7 @@ for i, (cid, cname) in enumerate(all_cats):
 sel = st.session_state["sel_cat"]
 st.markdown("<br>", unsafe_allow_html=True)
 
-# ---- Category overview cards (only on "全部") ----
+# ---- Category overview ----
 if sel == "all":
     st.markdown("#### 类目概览")
     c1, c2, c3 = st.columns(3)
@@ -72,9 +67,9 @@ if sel == "all":
         with [c1, c2, c3][i % 3]:
             st.markdown(f"""
             <div class="cat-card" style="border-left:4px solid {cat['color']};">
-                <div style="font-size:0.9rem; font-weight:600; color:#3d3530;">{cat['name']}</div>
-                <div style="font-size:0.78rem; color:#a89070; margin-top:2px;">{cnt} 个评测集</div>
-                <div style="font-size:0.82rem; color:#6b5a4e; margin-top:8px;">{cat['description']}</div>
+                <div style="font-size:0.9rem;font-weight:600;color:#3d3530;">{cat['name']}</div>
+                <div style="font-size:0.78rem;color:#a89070;margin-top:2px;">{cnt} 个评测集</div>
+                <div style="font-size:0.82rem;color:#6b5a4e;margin-top:8px;">{cat['description']}</div>
             </div>
             """, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)

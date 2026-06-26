@@ -1,46 +1,13 @@
 import json
 import streamlit as st
 from pathlib import Path
+from nav import render_nav
 
-st.set_page_config(
-    page_title="评测 Dashboard",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+st.set_page_config(page_title="评测 Dashboard", layout="wide",
+                   initial_sidebar_state="collapsed")
 
 DATA_DIR = Path(__file__).parent / "data"
-
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-html, body, [class*="css"] { font-family: 'Inter', sans-serif; background: #faf7f2; }
-#MainMenu { visibility: hidden; }
-footer { visibility: hidden; }
-[data-testid="stToolbar"] { visibility: hidden !important; }
-.stDeployButton { display: none !important; }
-[data-testid="stAppDeployButton"] { display: none !important; }
-
-[data-testid="stSidebar"] { background: #3d3530 !important; }
-[data-testid="stSidebar"] * { color: #e8dcc8 !important; }
-
-.kcard {
-    background: #fffdf8; border-radius: 10px; padding: 20px 22px;
-    border: 1px solid #e8dcc8; box-shadow: 0 1px 3px rgba(61,53,48,0.06);
-}
-.nav-card {
-    background: #fffdf8; border-radius: 10px; padding: 22px 24px;
-    border: 1px solid #e8dcc8; box-shadow: 0 1px 3px rgba(61,53,48,0.06);
-}
-</style>
-""", unsafe_allow_html=True)
-
-with st.sidebar:
-    st.markdown("""
-    <div style="padding:16px 0 24px; text-align:center;">
-        <div style="font-size:1.1rem; font-weight:700;">Eval Dashboard</div>
-        <div style="font-size:0.75rem; color:#a89070; margin-top:4px;">模型评测基准平台</div>
-    </div>
-    """, unsafe_allow_html=True)
+render_nav()
 
 @st.cache_data
 def load_counts():
@@ -66,9 +33,9 @@ for col, num, label, sub in zip(
     with col:
         st.markdown(f"""
         <div class="kcard" style="text-align:center;">
-            <div style="font-size:1.7rem; font-weight:700; color:#6b5a4e;">{num}</div>
-            <div style="font-size:0.82rem; font-weight:600; color:#3d3530; margin-top:2px;">{label}</div>
-            <div style="font-size:0.75rem; color:#a89070; margin-top:3px;">{sub}</div>
+            <div style="font-size:1.7rem;font-weight:700;color:#6b5a4e;">{num}</div>
+            <div style="font-size:0.82rem;font-weight:600;color:#3d3530;margin-top:2px;">{label}</div>
+            <div style="font-size:0.75rem;color:#a89070;margin-top:3px;">{sub}</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -77,22 +44,20 @@ st.markdown("### 快速入口")
 nc1, nc2 = st.columns(2)
 with nc1:
     st.markdown("""
-    <div class="nav-card" style="border-left:4px solid #a89070;">
-        <div style="font-size:0.95rem; font-weight:600; color:#3d3530;">评测集介绍</div>
-        <div style="font-size:0.83rem; color:#6b5a4e; margin-top:8px;">
+    <div class="kcard" style="border-left:4px solid #a89070;">
+        <div style="font-size:0.95rem;font-weight:600;color:#3d3530;">评测集介绍</div>
+        <div style="font-size:0.83rem;color:#6b5a4e;margin-top:8px;">
             浏览 6 大类目评测集详情，查看版本变更历史，了解评测维度设计。
         </div>
-        <div style="margin-top:12px; font-size:0.78rem; color:#a89070;">→ 左侧导航 · 评测集介绍</div>
     </div>
     """, unsafe_allow_html=True)
 with nc2:
     st.markdown("""
-    <div class="nav-card" style="border-left:4px solid #a89070;">
-        <div style="font-size:0.95rem; font-weight:600; color:#3d3530;">评测榜单</div>
-        <div style="font-size:0.83rem; color:#6b5a4e; margin-top:8px;">
+    <div class="kcard" style="border-left:4px solid #a89070;">
+        <div style="font-size:0.95rem;font-weight:600;color:#3d3530;">评测榜单</div>
+        <div style="font-size:0.83rem;color:#6b5a4e;margin-top:8px;">
             查看模型综合排名（含 Token / 耗时 / 成本），多模型维度雷达图对比。
         </div>
-        <div style="margin-top:12px; font-size:0.78rem; color:#a89070;">→ 左侧导航 · 评测榜单</div>
     </div>
     """, unsafe_allow_html=True)
 
