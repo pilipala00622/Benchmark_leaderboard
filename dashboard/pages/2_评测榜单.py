@@ -133,9 +133,19 @@ elif view == "细粒度对比":
         st.stop()
 
     sel_entries  = {e["model_id"]: e for e in entries if e["model_id"] in sel_models}
+    # keep only models that actually have data in the current benchmark
+    valid_models = [mid for mid in sel_models if mid in sel_entries]
+    if len(valid_models) < 2:
+        st.warning("当前评测集中所选模型数据不足，请重新选择。")
+        st.stop()
+
+    if not dims_all:
+        st.warning("当前评测集暂无维度数据。")
+        st.stop()
+
     dim_names    = [dim_meta[d]["name"] for d in dims_all]
     score_matrix = {mid: [sel_entries[mid]["dimension_scores"].get(d, 0) for d in dims_all]
-                    for mid in sel_models}
+                    for mid in valid_models}
 
     # chart type switcher
     CHART_TYPES = ["雷达图", "热力图", "分组柱状图", "平行坐标图"]
@@ -155,7 +165,7 @@ elif view == "细粒度对比":
     # ── 雷达图 ────────────────────────────────────────────────────────
     if chart == "雷达图":
         fig = go.Figure()
-        for mid in sel_models:
+        for mid in valid_models:
             m  = models_map[mid]
             sc = score_matrix[mid]
             fig.add_trace(go.Scatterpolar(
@@ -183,8 +193,8 @@ elif view == "细粒度对比":
 
     # ── 热力图 ────────────────────────────────────────────────────────
     elif chart == "热力图":
-        model_names_sel = [models_map[mid]["name"] for mid in sel_models]
-        z = np.array([score_matrix[mid] for mid in sel_models])
+        model_names_sel = [models_map[mid]["name"] for mid in valid_models]
+        z = np.array([score_matrix[mid] for mid in valid_models])
         fig = go.Figure(go.Heatmap(
             z=z, x=dim_names, y=model_names_sel,
             colorscale=[[0,"#f5f0e8"],[0.4,"#d4c9a8"],[0.7,"#a89070"],[1,"#6b5a4e"]],
@@ -206,7 +216,7 @@ elif view == "细粒度对比":
     # ── 分组柱状图 ────────────────────────────────────────────────────
     elif chart == "分组柱状图":
         fig = go.Figure()
-        for mid in sel_models:
+        for mid in valid_models:
             m  = models_map[mid]
             fig.add_trace(go.Bar(
                 name=m["name"], x=dim_names, y=score_matrix[mid],
@@ -228,17 +238,17 @@ elif view == "细粒度对比":
     elif chart == "平行坐标图":
         dims_par = [
             dict(range=[0, 5], label=dim_meta[d]["name"],
-                 values=[sel_entries[mid]["dimension_scores"].get(d, 0) for mid in sel_models])
+                 values=[sel_entries[mid]["dimension_scores"].get(d, 0) for mid in valid_models])
             for d in dims_all
         ]
-        n = len(sel_models)
-        colorscale = [[i / max(n-1, 1), models_map[mid]["color"]] for i, mid in enumerate(sel_models)]
+        n = len(valid_models)
+        colorscale = [[i / max(n-1, 1), models_map[mid]["color"]] for i, mid in enumerate(valid_models)]
         fig = go.Figure(go.Parcoords(
             line=dict(color=list(range(n)), colorscale=colorscale, showscale=False),
             dimensions=dims_par,
             labelangle=-30, labelside="bottom",
         ))
-        for i, mid in enumerate(sel_models):
+        for i, mid in enumerate(valid_models):
             m = models_map[mid]
             label = "<b>" + m["name"] + "</b>"
             fig.add_annotation(
@@ -263,7 +273,7 @@ elif view == "细粒度对比":
         for d in gdims:
             row: dict = {"维度组": grp, "维度": dim_meta[d]["name"]}
             vals = []
-            for mid in sel_models:
+            for mid in valid_models:
                 v = sel_entries[mid]["dimension_scores"].get(d)
                 row[models_map[mid]["name"]] = f"{v:.1f}" if isinstance(v, float) else "—"
                 if isinstance(v, float):

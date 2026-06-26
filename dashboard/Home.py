@@ -62,4 +62,4 @@ with nc2:
     """, unsafe_allow_html=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
-st.caption("Eval Dashboard · 数据最后更新：2026-06-20")
+st.caption("Eval Dashboard · 数据最后更新：2026-06-26")
